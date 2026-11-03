@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-_pre_port="${NAO_PORT:-}"; _pre_home="${CHOREGRAPHE_HOME:-}"; _pre_run="${RUN_DIR:-}"
+_pre_port="${ROBOT_PORT:-}"; _pre_home="${CHOREGRAPHE_HOME:-}"; _pre_run="${RUN_DIR:-}"
 if [ -f .env ]; then
     set -a; . ./.env; set +a
 fi
-[ -n "$_pre_port" ] && NAO_PORT="$_pre_port"
+[ -n "$_pre_port" ] && ROBOT_PORT="$_pre_port"
 [ -n "$_pre_home" ] && CHOREGRAPHE_HOME="$_pre_home"
 [ -n "$_pre_run" ]  && RUN_DIR="$_pre_run"
 true
 
 : "${CHOREGRAPHE_HOME:?set CHOREGRAPHE_HOME to the extracted choregraphe-<ver>-ubuntu<rel> directory}"
-PORT="${NAO_PORT:-9559}"
+PORT="${ROBOT_PORT:-9600}"
 RUN_DIR="${RUN_DIR:-.run}"
 
 BIN="${CHOREGRAPHE_HOME}/bin/naoqi-bin"
@@ -29,7 +29,7 @@ for _ in $(seq 1 60); do
     if grep -q 'Registered Service "ALRobotPosture"' "${RUN_DIR}/naoqi.log" 2>/dev/null; then
         echo "==> ALRobotPosture up. Services keep registering for ~20s more."
         echo "    stop it with: kill \$(cat ${RUN_DIR}/naoqi.pid)"
-        echo "    then: NAO_IP=host.docker.internal NAO_PORT=${PORT} make smoke"
+        echo "    then: connect Choregraphe to 127.0.0.1:9559 and run make run"
         exit 0
     fi
     sleep 1

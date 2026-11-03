@@ -1,0 +1,2 @@
+aima-python (MIT), vendored from https://github.com/aimacode/aima-python
+commit f104e03fdc1582f014b3a4c93f1a9b7d2da70114, files aima/__init__.py aima/search.py aima/utils.py, unmodified

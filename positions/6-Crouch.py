@@ -26,7 +26,7 @@ from naoqi import ALProxy
 #    proxy.stiffnessInterpolation(pNames, pStiffnessLists, pTimeLists)
 
 
-def main(robotIP, port):
+def main(robotIP, port, speed=0.5):
 
 
 
@@ -54,18 +54,11 @@ def main(robotIP, port):
 
         print "Error was: ", e
 
-    try:
-        ttsProxy = ALProxy("ALTextToSpeech", robotIP, port)
-    except Exception, e:
-        print "Could not create proxy to ALTextToSpeech"
-        print "Error was: ", e
 
 
 # Set NAO in Stiffness On
 #    StiffnessOn(motionProxy)
 
-    # NAO:
-    ttsProxy.say("Infine termino nella posizione in ginocchio.")
     time.sleep(1)
 
 
@@ -77,7 +70,7 @@ def main(robotIP, port):
 
     # Send NAO to Pose Crouch
 
-    postureProxy.goToPosture("Crouch", 0.5)
+    postureProxy.goToPosture("Crouch", speed)
 
 
 

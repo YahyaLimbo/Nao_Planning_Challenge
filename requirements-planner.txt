@@ -1,5 +1,4 @@
-networkx==3.4.2
-PyYAML==6.0.2
+numpy
 
 #still testing version compatibility
 #pyperplan==2.1

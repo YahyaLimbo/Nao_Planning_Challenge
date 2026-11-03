@@ -1,50 +1,37 @@
-.PHONY: help venv build planner positions robot sim shell validate generate dry-run docker-validate run clean
+.PHONY: help venv robot validate generate compare dry-run run
 
 help:
-	@grep -E '^[a-z-]+:.*?##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/'
+	@echo "make venv       planner venv + link to a Python 2.7 that has NAOqi"
+	@echo "make robot      headless NAOqi robot from Choregraphe (optional)"
+	@echo "make generate   algorithm A writes choreography/out/plan.json"
+	@echo "make validate   check an existing plan (PLAN=...)"
+	@echo "make compare    BFS / DFS / uniform cost / A* on the same gaps"
+	@echo "make dry-run    walk the plan without a robot"
+	@echo "make run        perform the plan (NAO_IP=... NAO_PORT=...)"
 
-venv:      
-	./scripts/setup_venv.sh
+PLAN     ?= choreography/out/plan.json
+PY3      ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
+PY2      ?= .venv/bin/python2
+NAO_IP   ?= 127.0.0.1
+NAO_PORT ?= 9559
 
-build:     
-	./scripts/build.sh
+venv:
+	bash ./scripts/setup_venv.sh
 
-positions: 
-	./scripts/fetch_positions.sh
-
-robot:     
+robot:
 	./scripts/start_robot.sh
 
-sim:       
-	docker compose up -d sim
-	docker compose logs -f sim
-
-
-shell:      
-	docker compose run --rm --no-deps nao bash
-
-planner:    
-	docker compose run --rm planner bash
-
-PLAN ?= choreography/out/plan.json
-PY3  ?= python3
-
-validate:   
+validate:
 	PYTHONPATH=src $(PY3) -m planner.plan --validate $(PLAN)
 
-generate:   
+generate:
 	PYTHONPATH=src $(PY3) -m planner.plan -o choreography/out/plan.json
 
-dry-run:   
-	docker compose run --rm --no-deps nao python src/executor/run_choreography.py $(PLAN) --dry-run
+compare:
+	PYTHONPATH=src $(PY3) -m planner.compare
 
-docker-validate: 
-	docker compose run --rm planner python -m planner.plan --validate $(PLAN)
+dry-run: generate
+	$(PY2) src/executor/run_choreography.py $(PLAN) --dry-run
 
-run:    
-	docker compose run --rm --no-deps nao python src/executor/run_choreography.py $(PLAN)
-
-
-clean:     
-	docker compose down --remove-orphans
-	-docker image rm nao-challenge/naoqi:local nao-challenge/planner:local
+run: generate
+	$(PY2) src/executor/run_choreography.py $(PLAN) --ip $(NAO_IP) --port $(NAO_PORT)

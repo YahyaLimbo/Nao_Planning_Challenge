@@ -20,7 +20,7 @@ def load_json(path):
 def run_script(path, ip, port):
     full = os.path.join(ROOT, path)
     if not os.path.exists(full):
-        raise IOError("%s not found - run scripts/fetch_positions.sh" % path)
+        raise IOError("%s not found" % path)
     name = "pos_" + os.path.basename(full).replace("-", "_").replace(".py", "")
     module = imp.load_source(name, full)
     if not hasattr(module, "main"):

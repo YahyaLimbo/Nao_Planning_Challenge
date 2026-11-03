@@ -48,15 +48,6 @@ def main(robotIP, port):
 
 
 
-    try:
-
-        ttsProxy = ALProxy("ALTextToSpeech", robotIP, port)
-
-    except Exception, e:
-
-        print "Could not create proxy to ALTextToSpeech"
-
-        print "Error was: ", e
 
 
 
@@ -134,13 +125,9 @@ def main(robotIP, port):
     timeLists = 1
     motionProxy.angleInterpolation(names, angleLists, timeLists, True)
     
-    # NAO:
-    ttsProxy.say("Inserisci il ventaglio nella mano per favore")
     
     time.sleep(1)
     
-    # NAO:
-    ttsProxy.say("Grazie")
     
     # Close RHand
     names = "RHand"

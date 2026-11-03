@@ -50,11 +50,6 @@ def main(robotIP, port):
 
         print "Error was: ", e
 
-    try:
-        ttsProxy = ALProxy("ALTextToSpeech", robotIP, port)
-    except Exception, e:
-        print "Could not create proxy to ALTextToSpeech"
-        print "Error was: ", e
 
 
 
@@ -63,8 +58,6 @@ def main(robotIP, port):
 
 #    StiffnessOn(motionProxy)
 
-    # NAO:
-    ttsProxy.say("Ora vi faro vedere un primo movimento con le braccia in cui faro ruotare il braccio destro sopra la mia testa tenendo il ventaglio aperto")
     time.sleep(1)
 
 #    # Go to the Initial Position

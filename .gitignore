@@ -5,6 +5,6 @@ vendor/*.zip
 __pycache__/
 *.pyc
 choreography/out/
-scripts/env.sh
 .venv/
 .run/
+*.mp3

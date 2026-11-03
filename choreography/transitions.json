@@ -1,0 +1,40 @@
+{
+  "Crouch": {
+    "Sit": 17.7,
+    "SitRelax": 18.3,
+    "Stand": 3.0,
+    "StandInit": 2.4,
+    "StandZero": 3.0
+  },
+  "Sit": {
+    "Crouch": 15.8,
+    "Move_forward": 5.5,
+    "Right_arm": 11.1,
+    "SitRelax": 7.6,
+    "Stand": 11.3,
+    "StandInit": 10.8,
+    "StandZero": 11.4
+  },
+  "SitRelax": {
+    "Arms_opening": 8.9,
+    "Crouch": 21.8,
+    "Sit": 8.8,
+    "Stand": 12.5,
+    "StandInit": 14.5,
+    "StandZero": 15.1
+  },
+  "StandInit": {
+    "Crouch": 3.1,
+    "Sit": 17.6,
+    "SitRelax": 22.2,
+    "Stand": 1.9,
+    "StandZero": 2.1
+  },
+  "StandZero": {
+    "Crouch": 4.0,
+    "Sit": 18.3,
+    "SitRelax": 23.1,
+    "Stand": 2.2,
+    "StandInit": 2.1
+  }
+}
