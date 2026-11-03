@@ -1,0 +1,66 @@
+NAO Planning Challenge 2026/27 - team CyberDance
+Fundamentals of AI and Knowledge Representation, University of Bologna
+
+
+TEAM
+----
+Limbada Yahya   -   mohmedyahya.limbada2@studio.unibo.it
+
+
+REPOSITORY
+----------
+https://github.com/YahyaLimbo/Nao_Planning_Challenge
+
+LIBRARIES
+---------
+- Choregraphe 2.8
+- Python 2.7 with the NAOqi Python SDK
+- Python 3.7 
+- ffmpeg, for ffplay to play the music
+- make and bash
+
+
+HOW TO EXECUTE
+--------------
+Run every command from the project folder.
+
+1. Get the project
+
+   git clone https://github.com/YahyaLimbo/Nao_Planning_Challenge.git
+   cd Nao_Planning_Challenge
+
+2. Python 3 venv for the planner
+
+   python3 -m venv .venv
+   .venv/bin/pip install -r requirements-planner.txt
+
+   If python3 -m venv fails on Ubuntu, install the venv module and run the
+   two commands again:
+
+   sudo apt install python3-venv
+
+3. Python 2.7 with NAOqi for the robot. Copy the settings file:
+
+   cp .env.example .env
+
+   Set CHOREGRAPHE_HOME in .env to the extracted Choregraphe folder, then:
+
+   make venv
+
+4. Music. Put the song in the project folder as Music_demo.mp3, then:
+
+   sudo apt install ffmpeg
+
+5. Run the whole choreography on Choregraphe's virtual robot. Open
+   Choregraphe, connect to the virtual robot, then find its port:
+
+   ss -ltnp | grep naoqi-bin
+
+   Set PORT to that port and run the choreography with the music:
+
+   PORT=<port>
+   .venv/bin/python2 positions/14-StandInit.py 127.0.0.1 $PORT
+   ffplay -nodisp -autoexit -loglevel error -t 112 -af "afade=t=out:st=109:d=3" Music_demo.mp3 & make run NAO_PORT=$PORT
+
+"demo.mp4" is the video of the choregraphy using A* search, and lives inside the repository.
+
