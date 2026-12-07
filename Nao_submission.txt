@@ -47,7 +47,8 @@ Run every command from the project folder.
 
    make venv
 
-4. Music. Put the song in the project folder as Music_demo.mp3, then:
+4. Music. Put the song, Blue Monday '88 by New Order, in the project
+   folder as Music_demo.mp3, then:
 
    sudo apt install ffmpeg
 
@@ -60,7 +61,7 @@ Run every command from the project folder.
 
    PORT=<port>
    .venv/bin/python2 positions/14-StandInit.py 127.0.0.1 $PORT
-   ffplay -nodisp -autoexit -loglevel error -t 112 -af "afade=t=out:st=109:d=3" Music_demo.mp3 & make run NAO_PORT=$PORT
+   ffplay -nodisp -autoexit -loglevel error -ss 133.8 -t 114 Music_demo.mp3 & make run NAO_PORT=$PORT
 
 "demo.mp4" is the video of the choregraphy using A* search, and lives inside the repository.
 

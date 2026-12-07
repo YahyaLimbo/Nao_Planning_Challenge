@@ -56,6 +56,6 @@ Set `PORT` to that port and run the whole choreography with the music:
 ```bash
 PORT=<port>
 .venv/bin/python2 positions/14-StandInit.py 127.0.0.1 $PORT
-ffplay -nodisp -autoexit -loglevel error -t 112 -af "afade=t=out:st=109:d=3" Music_demo.mp3 & make run NAO_PORT=$PORT
+ffplay -nodisp -autoexit -loglevel error -ss 133.8 -t 114 Music_demo.mp3 & make run NAO_PORT=$PORT
 ```
 

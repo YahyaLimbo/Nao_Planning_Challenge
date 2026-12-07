@@ -24,14 +24,23 @@ def main(robotIP, port):
         return [p, r, y, e]
 
     beats = [1.0, 2.2, 3.4, 4.6, 5.8, 7.0]
-    mids = [1.6, 2.8, 4.0, 5.2, 6.4]
     end = 8.2
-    sway = 0.25
-    dip = 0.20
+    sway = 0.30
     turn = 0.50
+    pulse = 0.4607
+    offset = 0.117
+    deep = 0.40
+    light = 0.20
+    lift = 0.35
 
     keys = dict((n, []) for n in names)
 
+    def bend(side, t, knee, hip, ankle):
+        keys[side + "KneePitch"].append((t, base[side + "KneePitch"] + knee))
+        keys[side + "HipPitch"].append((t, base[side + "HipPitch"] - hip))
+        keys[side + "AnklePitch"].append((t, base[side + "AnklePitch"] - ankle))
+
+    lifts = {"L": [], "R": []}
     for i, t in enumerate(beats):
         left = i % 2 == 0
         pose = arm("L", low if left else high) + arm("R", high if left else low)
@@ -43,14 +52,24 @@ def main(robotIP, port):
         keys["LAnkleRoll"].append((t, base["LAnkleRoll"] - d))
         keys["RAnkleRoll"].append((t, base["RAnkleRoll"] - d))
         keys["HeadYaw"].append((t, turn if left else -turn))
-        for side in ("L", "R"):
-            keys[side + "KneePitch"].append((t, base[side + "KneePitch"] + dip))
-            keys[side + "HipPitch"].append((t, base[side + "HipPitch"] - dip / 2))
-            keys[side + "AnklePitch"].append((t, base[side + "AnklePitch"] - dip / 2))
+        lifts["R" if left else "L"].append(t)
 
-    for t in mids:
-        for n in pitches:
-            keys[n].append((t, base[n]))
+    for side in ("L", "R"):
+        for t in lifts[side]:
+            bend(side, t, deep + 2 * lift, deep / 2 + 1.3 * lift, deep / 2 + 0.7 * lift)
+        k = 0
+        while True:
+            t = offset + k * pulse
+            if t > end - 0.6:
+                break
+            down = deep if k % 2 == 0 else light
+            for mark, amount in ((t, down), (t + pulse / 2, 0.05)):
+                if mark < 0.3 or mark > end - 0.4:
+                    continue
+                if any(abs(mark - l) < 0.3 for l in lifts[side]):
+                    continue
+                bend(side, mark, amount, amount / 2, amount / 2)
+            k += 1
 
     angleLists = []
     timeLists = []

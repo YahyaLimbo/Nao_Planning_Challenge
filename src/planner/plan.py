@@ -17,7 +17,7 @@ GAPS = {
     ("StandZero", "Stand"): (0, []),
     ("Stand", "Hello"): (1, ["Rotation_foot_RLeg"]),
     ("Hello", "Wipe_Forehead"): (2, ["Robot_dance", "Macarena"]),
-    ("Wipe_Forehead", "Crouch"): (3, ["Rotation_foot_LLeg", "Turn_back", "Bow"]),
+    ("Wipe_Forehead", "Crouch"): (4, ["Rotation_foot_LLeg", "Turn_back", "Rotation_handgun_object", "Bow"]),
 }
 
 AVOID = {"Move_backward", "Diagonal_left", "Diagonal_right", "Union_arms"}

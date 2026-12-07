@@ -31,9 +31,13 @@ def main(robotIP, port):
     first = 0.8
     times = [first + k * beat for k in range(16)]
     end = times[-1] + 1.0
-    sway = 0.15
-    dip = 0.15
+    sway = 0.28
+    groove = 0.10
+    dip = 0.35
     turn = 0.25
+    pulse = 0.4607
+    offset = 0.09
+    bounce = 0.25
 
     keys = dict((n, []) for n in names)
 
@@ -60,7 +64,14 @@ def main(robotIP, port):
         for n, v in zip(larm, l_pose):
             keys[n].append((t, v))
 
-    for n in rolls + pitches + ["HeadYaw"]:
+    for k, side in zip(range(1, 11, 2), (-1, 1, -1, 1, -1)):
+        t = times[k]
+        d = side * groove
+        keys["LHipRoll"].append((t, base["LHipRoll"] + d))
+        keys["RHipRoll"].append((t, base["RHipRoll"] + d))
+        keys["LAnkleRoll"].append((t, base["LAnkleRoll"] - d))
+        keys["RAnkleRoll"].append((t, base["RAnkleRoll"] - d))
+    for n in rolls + ["HeadYaw"]:
         keys[n].append((times[11], base[n]))
 
     for k, side in zip(range(12, 15), (-1, 1, -1)):
@@ -75,10 +86,24 @@ def main(robotIP, port):
     t = times[15]
     for n in rolls + ["HeadYaw"]:
         keys[n].append((t, base[n]))
-    for s in ("L", "R"):
-        keys[s + "KneePitch"].append((t, base[s + "KneePitch"] + dip))
-        keys[s + "HipPitch"].append((t, base[s + "HipPitch"] - dip / 2))
-        keys[s + "AnklePitch"].append((t, base[s + "AnklePitch"] - dip / 2))
+
+    def bend(t, amount):
+        for s in ("L", "R"):
+            keys[s + "KneePitch"].append((t, base[s + "KneePitch"] + amount))
+            keys[s + "HipPitch"].append((t, base[s + "HipPitch"] - amount / 2))
+            keys[s + "AnklePitch"].append((t, base[s + "AnklePitch"] - amount / 2))
+
+    k = 0
+    while True:
+        t = offset + k * pulse
+        if t > times[15] - 0.4:
+            break
+        if t >= 0.4:
+            bend(t, bounce)
+        if 0.4 <= t + pulse / 2 <= times[15] - 0.3:
+            bend(t + pulse / 2, 0.03)
+        k += 1
+    bend(times[15], dip)
 
     angleLists = []
     timeLists = []
