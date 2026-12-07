@@ -7,4 +7,3 @@ __pycache__/
 choreography/out/
 .venv/
 .run/
-*.mp3
